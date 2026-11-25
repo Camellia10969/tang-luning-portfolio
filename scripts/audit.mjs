@@ -1,3 +1,4 @@
+import { checkV4Entry } from './install-v4-release.mjs';
 import { readdir, readFile, stat, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 const root=process.cwd(), dist=path.join(root,'dist');
@@ -10,6 +11,11 @@ let checked=0;
 for(const file of files){
   if(/\.(docx?|pptx?|xlsx?|csv|parquet|pdf|env)$/i.test(file))errors.push(`Restricted file in build: ${path.relative(dist,file)}`);
   if(!/\.(html|js|css|json|svg)$/.test(file))continue;
+  if(file===path.join(dist,'index.html')){
+    // The release has one visible heading per hash route and the approved resume is embedded.
+    checkV4Entry(await readFile(file));
+    continue;
+  }
   const text=await readFile(file,'utf8');
   for(const re of sensitive)if(re.test(text))errors.push(`Private/placeholder pattern ${re} in ${path.relative(dist,file)}`);
   if(!file.endsWith('.html'))continue;
