@@ -3,20 +3,25 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-export const entryHash = '4c5214c114091455555b4399f7ee0da34e394f08ae97ff24c1cfe6ad8661b4da';
+const entryHash = '4c5214c114091455555b4399f7ee0da34e394f08ae97ff24c1cfe6ad8661b4da';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = path.join(root, 'dist');
+export const mobileStylesheet = 'portfolio-v4-mobile.css';
 
-export function checkV4Entry(bytes) {
+export async function buildV4Entry() {
+  const bytes = await readFile(path.join(root, 'release', 'portfolio-v4.html'));
   if (createHash('sha256').update(bytes).digest('hex') !== entryHash) {
-    throw new Error('The published homepage differs from the supplied Portfolio V4 HTML.');
+    throw new Error('The supplied Portfolio V4 HTML has changed.');
   }
+  const link = `<link rel="stylesheet" href="${mobileStylesheet}">`;
+  const atlasLink = link.replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+  return bytes.toString('utf8')
+    .replace('</head>', `${link}\n</head>`)
+    .replace('&lt;/head&gt;', `${atlasLink}&lt;/head&gt;`);
 }
 
 async function install() {
-  const bytes = await readFile(path.join(root, 'release', 'portfolio-v4.html'));
-  checkV4Entry(bytes);
-  const html = bytes.toString('utf8');
+  const html = await buildV4Entry();
   const projectIds = [...html.matchAll(/\bid="(project-[a-z0-9-]+)"/g)].map(([,id]) => id);
   const required = ['project-esg-evidence', 'project-green-finance', 'project-c3c4-materials', 'project-learning-os', 'local-profile', 'collection'];
   for (const id of required) {
@@ -24,7 +29,7 @@ async function install() {
   }
 
   const base = (process.env.BASE_PATH ?? '/').replace(/\/+$/, '') + '/';
-  await writeFile(path.join(dist, 'index.html'), bytes);
+  await writeFile(path.join(dist, 'index.html'), html);
 
   const aliases = [['projects', 'collection'], ['profile', 'local-profile'],
     ...projectIds.map(id => ['projects/' + id.slice('project-'.length), id])];
@@ -45,7 +50,7 @@ async function install() {
 </html>
 `);
   }
-  console.log('Installed the original V4 HTML and ' + aliases.length + ' route aliases.');
+  console.log('Installed the V4 homepage with mobile styles and ' + aliases.length + ' route aliases.');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await install();

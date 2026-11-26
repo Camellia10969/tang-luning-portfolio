@@ -1,0 +1,28 @@
+@media (max-width: 720px) {
+  v4-explorer .v4-slider,
+  v4-explorer .v4-tabs button,
+  .v4-archive-search input,
+  #atlas button {
+    min-block-size: 44px;
+  }
+
+  .v4-archive-search input {
+    font-size: 16px;
+  }
+
+  #atlas .controls-list {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Enlarge the hit area without changing the cover's line spacing. */
+  .question-word::before {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 50%;
+    block-size: max(100%, 44px);
+    translate: 0 -50%;
+    content: "";
+  }
+}
