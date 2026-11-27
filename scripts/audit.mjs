@@ -1,4 +1,4 @@
-import { buildV4Entry, mobileStylesheet } from './install-v4-release.mjs';
+import { buildV4Entry, v4Resources } from './install-v4-release.mjs';
 import { readdir, readFile, stat, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 const root=process.cwd(), dist=path.join(root,'dist');
@@ -14,7 +14,9 @@ for(const file of files){
   if(file===path.join(dist,'index.html')){
     // The release has one visible heading per hash route and the approved resume is embedded.
     if(await readFile(file,'utf8')!==await buildV4Entry())errors.push('Unexpected changes to the composed V4 homepage.');
-    if(!exists.has(path.join(dist,mobileStylesheet)))errors.push('Missing V4 mobile stylesheet.');
+    for (const resource of v4Resources) {
+      if(!exists.has(path.join(dist,resource)))errors.push(`Missing V4 resource: ${resource}`);
+    }
     continue;
   }
   const text=await readFile(file,'utf8');

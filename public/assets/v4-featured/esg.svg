@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="542" viewBox="0 0 1140 542" role="img" aria-labelledby="title desc">
+  <title id="title">余热回收与年报证据核验</title>
+  <desc id="desc">左侧为换热器与冷热流向示意，右下角为突出余热回收关键词及原文定位的年报页示意。</desc>
+  <defs>
+    <pattern id="draft-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#948e7d" stroke-opacity=".16"/>
+    </pattern>
+    <pattern id="plate" width="23" height="18" patternUnits="userSpaceOnUse">
+      <path d="M1 0V18 M9 0V18" fill="none" stroke="#74796a" stroke-opacity=".31"/>
+    </pattern>
+    <pattern id="dot" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r=".65" fill="#57594e" opacity=".28"/>
+    </pattern>
+    <marker id="red-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0L7 3.5L0 7Z" fill="#a62a26"/>
+    </marker>
+    <marker id="green-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0L7 3.5L0 7Z" fill="#65715f"/>
+    </marker>
+  </defs>
+  <rect width="1140" height="542" fill="#f4f0e7"/>
+  <rect x="39" y="104" width="574" height="348" fill="url(#draft-grid)"/>
+  <path d="M42 86H567" stroke="#aaa18d"/>
+  <g font-family="Microsoft YaHei, sans-serif">
+    <text x="46" y="69" fill="#28271f" font-size="22" font-weight="700" letter-spacing="1.4">余热回收示意</text>
+    <text x="545" y="70" text-anchor="end" fill="#625e50" font-size="13">换热器剖面</text>
+  </g>
+
+  <path d="M187 380H443L523 340H269Z" fill="url(#dot)" opacity=".7"/>
+  <g stroke="#2e3027" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M166 193L416 193L482 152L233 152Z" fill="#e1e0d4"/>
+    <path d="M416 193L482 152V302L416 344Z" fill="#c6cabb"/>
+    <path d="M166 193H416V344H166Z" fill="#ecece0"/>
+    <path d="M184 208H400V329H184Z" fill="url(#plate)"/>
+    <path d="M185 206H398M185 329H398" fill="none" stroke="#84887a" stroke-width=".9"/>
+    <path d="M186 181H415L450 159H223" fill="none" stroke="#777c6d" stroke-width=".9"/>
+    <path d="M429 200L469 174V294L429 319Z" fill="url(#dot)" stroke="#757b6c" stroke-width=".9"/>
+    <path d="M194 344V358H218V344M367 344V358H391V344M462 315V326L477 318V306" fill="#d9d8cb"/>
+  </g>
+  <path d="M93 236H164L184 227H393L422 236H503" stroke="#f4f0e7" stroke-width="9" fill="none"/>
+  <path d="M93 236H164L184 227H393L422 236H503" stroke="#a62a26" stroke-width="3.2" fill="none" marker-end="url(#red-arrow)"/>
+  <path d="M503 286H420L399 294H187L161 286H92" stroke="#f4f0e7" stroke-width="9" fill="none"/>
+  <path d="M503 286H420L399 294H187L161 286H92" stroke="#65715f" stroke-width="3.2" fill="none" marker-end="url(#green-arrow)"/>
+  <g fill="#f4f0e7" stroke-width="1.5">
+    <circle cx="93" cy="236" r="4" stroke="#a62a26"/>
+    <circle cx="503" cy="286" r="4" stroke="#65715f"/>
+  </g>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="600">
+    <text x="93" y="217" fill="#a62a26">热流</text>
+    <text x="503" y="312" text-anchor="end" fill="#525f4e">冷流</text>
+  </g>
+  <path d="M513 236H565L610 268H663" fill="none" stroke="#a62a26" stroke-width="1.6" stroke-dasharray="5 5"/>
+  <circle cx="513" cy="236" r="4" fill="#f4f0e7" stroke="#a62a26" stroke-width="1.6"/>
+
+  <path d="M655 133H1021L1068 177V465H655Z" fill="#e2dccc" stroke="#9d9381"/>
+  <path d="M674 153H1040L1087 197V485H674Z" fill="#ebe6d9" stroke="#a79d8a"/>
+  <path d="M643 151H1015L1060 196V462H643Z" fill="#fffbf2" stroke="#696253" stroke-width="1.55"/>
+  <path d="M1015 151V196H1060Z" fill="#ece4d3" stroke="#696253" stroke-width="1.4" stroke-linejoin="round"/>
+  <g font-family="Microsoft YaHei, sans-serif">
+    <text x="670" y="211" fill="#29271e" font-size="24" font-weight="700" letter-spacing="1.8">年报原文</text>
+    <text x="1025" y="215" text-anchor="end" fill="#625d4c" font-size="13">示意</text>
+    <path d="M671 226H1031" stroke="#b9ae9b"/>
+    <path d="M672 246H1007 M672 314H990 M672 337H1027 M672 360H919" stroke="#c2b8a6" stroke-width="3" stroke-linecap="round"/>
+    <rect x="669" y="257" width="142" height="38" fill="#efd04c"/>
+    <text x="684" y="282" fill="#24231a" font-size="19" font-weight="700" letter-spacing="2">余热回收</text>
+    <path d="M822 276H1003" stroke="#a49a88" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="669" cy="268" r="4" fill="#a62a26"/>
+    <path d="M790 296V399H850" stroke="#a62a26" fill="none" stroke-width="1.6"/>
+    <circle cx="790" cy="296" r="3" fill="#a62a26"/>
+    <rect x="850" y="382" width="165" height="34" fill="#f7e8df" stroke="#a62a26"/>
+    <text x="932" y="405" text-anchor="middle" fill="#8f2423" font-size="15" font-weight="700" letter-spacing="1.8">回到原文核验</text>
+  </g>
+</svg>
