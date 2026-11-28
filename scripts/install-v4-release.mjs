@@ -15,6 +15,12 @@ const featuredArt = {
     height: 542,
     alt: '余热回收示意图连起换热器的冷热流向、年报中的高亮关键词与原文核验路径',
   },
+  'project-green-finance': {
+    file: 'assets/v4-featured/green-finance.svg',
+    width: 1140,
+    height: 542,
+    alt: '2017 年新疆绿色金融试点位置示意，标出克拉玛依市、昌吉回族自治州和哈密市。底图来自 DataV。',
+  },
   'project-c3c4-materials': {
     file: 'assets/v4-featured/industry.webp',
     width: 1819,
