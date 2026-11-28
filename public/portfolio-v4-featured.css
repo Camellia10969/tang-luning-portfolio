@@ -2,6 +2,47 @@
   display: block;
 }
 
+.archive-sleeves .archive-sleeve,
+.archive-sleeves a::after,
+.archive-art-credit {
+  display: none;
+}
+
+.archive-sleeves a {
+  box-shadow: none;
+  margin-right: 0;
+}
+
+.archive-sleeves strong {
+  max-width: none;
+}
+
+.archive:has(#archive-vinyl:checked) .archive-sleeves a {
+  grid-template: auto 1fr / auto minmax(0, 1fr);
+  gap: .65rem .55rem;
+  min-height: 0;
+  padding: 0 0 .75rem;
+  background: transparent;
+  border-block-end: 1px solid var(--line);
+}
+
+.archive:has(#archive-vinyl:checked) .archive-sleeve {
+  display: block;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: #191919;
+}
+
+.archive:has(#archive-vinyl:checked) .archive-art-credit {
+  display: block;
+  margin-top: .65rem;
+  font-size: .75rem;
+  color: var(--muted);
+}
+
 @media (min-width: 1024px) {
   .atlas-frame {
     width: min(100% - 3rem, 86rem);

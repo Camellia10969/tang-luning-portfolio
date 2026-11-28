@@ -28,7 +28,42 @@ const featuredArt = {
     alt: '学习笔记与抽出的知识卡放在一起，右侧小花园里的幼苗与成株表现想法的积累',
   },
 };
-export const v4Resources = [mobileStylesheet, featuredStylesheet, ...Object.values(featuredArt).map(art => art.file)];
+const recordCovers = {
+  'project-esg-evidence': {
+    file: 'assets/v4-records/eye-of-the-storm.jpg',
+    title: 'Eye of the Storm（国际版）',
+    width: 640,
+    height: 640,
+    source: 'https://wmg.jp/oneokrock/discography/20288',
+  },
+  'project-green-finance': {
+    file: 'assets/v4-records/ambitions.jpg',
+    title: 'Ambitions（国际版）',
+    width: 640,
+    height: 640,
+    source: 'https://wmg.jp/oneokrock/discography/17576',
+  },
+  'project-c3c4-materials': {
+    file: 'assets/v4-records/detox.jpg',
+    title: 'DETOX（国际版）',
+    width: 640,
+    height: 640,
+    source: 'https://wmg.jp/oneokrock/discography/30583',
+  },
+  'project-learning-os': {
+    file: 'assets/v4-records/jinsei-boku.jpg',
+    title: '人生×僕＝',
+    width: 540,
+    height: 533,
+    source: 'https://www.oneokrock.com/jp/music/%E4%BA%BA%E7%94%9Fx%E5%83%95%EF%BC%9D',
+  },
+};
+export const v4Resources = [
+  mobileStylesheet,
+  featuredStylesheet,
+  ...Object.values(featuredArt).map(art => art.file),
+  ...Object.values(recordCovers).map(cover => cover.file),
+];
 
 function addFeaturedCoverLinks(html) {
   const section = /(<section\b[^>]*\bid="work"[^>]*>)([\s\S]*?)(<\/section>)/;
@@ -63,14 +98,41 @@ function addDesktopAtlas(html) {
     .replace('&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;copy&quot;&gt;', '&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;copy&quot;&gt;');
 }
 
+function addRecordCovers(html) {
+  const section = /(<section\b[^>]*\bid="collection"[^>]*>)([\s\S]*?)(<\/section>)/;
+  const archive = html.match(section);
+  if (!archive) throw new Error('The V4 record collection is missing.');
+
+  const primaryList = /<ul class="archive-list">([\s\S]*?)<\/ul>/;
+  const list = archive[2].match(primaryList);
+  if (!list) throw new Error('The first V4 record list is missing.');
+
+  let count = 0;
+  const cards = list[1].replace(/<a data-v4-entry="1" href="#(project-[a-z0-9-]+)">/g, (link, id) => {
+    const cover = recordCovers[id];
+    if (!cover) throw new Error('Could not find the selected album for ' + id);
+    count++;
+    return link + `<!-- ${cover.source} --><img class="archive-sleeve" src="${cover.file}" width="${cover.width}" height="${cover.height}" alt="" title="ONE OK ROCK — ${cover.title}" loading="lazy" decoding="async">`;
+  });
+  if (count !== Object.keys(recordCovers).length) throw new Error('Expected four V4 record covers.');
+
+  const updated = archive[2].replace(primaryList, () =>
+    '<ul class="archive-list archive-sleeves">' + cards + '</ul>\n<p class="archive-art-credit">封面艺术 · ONE OK ROCK</p>',
+  );
+  return html.replace(section, () => archive[1] + updated + archive[3]);
+}
+
 export async function buildV4Entry() {
   const bytes = await readFile(path.join(root, 'release', 'portfolio-v4.html'));
   if (createHash('sha256').update(bytes).digest('hex') !== entryHash) {
     throw new Error('The supplied Portfolio V4 HTML has changed.');
   }
-  const links = [mobileStylesheet, featuredStylesheet].map(file => `<link rel="stylesheet" href="${file}">`).join('\n');
+  const featuredCss = await readFile(path.join(root, 'public', featuredStylesheet), 'utf8');
+  const version = createHash('sha256').update(featuredCss.replaceAll('\r\n', '\n')).digest('hex').slice(0, 12);
+  const links = [mobileStylesheet, `${featuredStylesheet}?v=${version}`].map(file => `<link rel="stylesheet" href="${file}">`).join('\n');
   const atlasLinks = links.replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-  return addDesktopAtlas(addFeaturedCoverLinks(bytes.toString('utf8')))
+  const homepage = addFeaturedCoverLinks(bytes.toString('utf8'));
+  return addDesktopAtlas(addRecordCovers(homepage))
     .replace('</head>', `${links}\n</head>`)
     .replace('&lt;/head&gt;', `${atlasLinks}&lt;/head&gt;`);
 }
